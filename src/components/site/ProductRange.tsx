@@ -3,18 +3,18 @@ import { charcuterie, contact, fromagerie } from "@/lib/catalogue";
 
 const ranges = {
   charcuterie: {
-    title: "Charcuterie : des produits de caractère et de savoir-faire.",
+    title: "Charcuterie pour vos repas et vos approvisionnements.",
     description:
-      "Une sélection de préparations charcutières élaborées selon des procédés de transformation adaptés à chaque produit. Notre approche privilégie le travail des matières premières, l'équilibre des assaisonnements, la maîtrise des textures et la régularité des produits finis.",
+      "Saucisses, merguez, jambons et autres spécialités disponibles au catalogue. Contactez AVOMIC pour connaître les références proposées.",
     photoLabel: "Charcuterie",
     image: "/images/saucisses-sous-vide.jpg",
     imageAlt: "Saucisses AVOMIC emballées sous vide sur une planche en bois",
     items: charcuterie,
   },
   fromagerie: {
-    title: "Fromagerie : valoriser le lait par la transformation.",
+    title: "Des fromages issus de la gamme AVOMIC.",
     description:
-      "La transformation laitière représente un segment stratégique de développement de l'industrie alimentaire locale. À travers cette activité, AVOMIC entend participer à la diversification de l'offre fromagère et à la valorisation du potentiel de transformation du lait.",
+      "La gamme fromagère complète l'offre charcutière d'AVOMIC. Contactez-nous pour connaître les variétés disponibles.",
     photoLabel: "Fromages",
     image: "/images/meules-fromage.jpg",
     imageAlt: "Meules de fromage AVOMIC emballées sous vide",
@@ -34,12 +34,10 @@ export function ProductRange() {
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">Nos gammes</p>
         <div className="mt-4 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <h2 className="max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Des gammes pensées pour les nouvelles exigences du marché alimentaire.
+            Deux gammes locales pour vos repas et vos approvisionnements.
           </h2>
           <p className="max-w-xl leading-relaxed text-muted-foreground">
-            Notre offre s'articule autour de deux univers complémentaires : la charcuterie et la
-            fromagerie. Des catégories de produits qui répondent à différents usages culinaires et
-            ouvrent des perspectives de commercialisation auprès des particuliers comme des
+            Charcuterie et fromagerie : des produits AVOMIC pour les particuliers et les
             professionnels.
           </p>
           <div

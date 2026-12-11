@@ -13,17 +13,17 @@ import { contact } from "@/lib/catalogue";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AVOMIC Charcu Start RDC — Transformation agroalimentaire" },
+      { title: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie" },
       {
         name: "description",
         content:
-          "AVOMIC évolue dans la transformation et la commercialisation de produits charcutiers et fromagers, avec une ambition de développer une offre locale compétitive en RDC.",
+          "Découvrez les produits charcutiers et fromagers transformés localement par AVOMIC Charcu Start RDC. Contactez-nous pour vos commandes et approvisionnements.",
       },
-      { property: "og:title", content: "AVOMIC Charcu Start RDC — Transformation agroalimentaire" },
+      { property: "og:title", content: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie" },
       {
         property: "og:description",
         content:
-          "AVOMIC évolue dans la transformation et la commercialisation de produits charcutiers et fromagers en République démocratique du Congo.",
+          "Deux gammes de produits transformés localement : charcuterie et fromagerie. Contactez AVOMIC pour vos commandes et approvisionnements.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/images/hero-assortiment.jpg" },
@@ -36,50 +36,50 @@ export const Route = createFileRoute("/")({
 
 const strategicAxes = [
   {
-    title: "Valorisation locale",
-    text: "Encourager la transformation des ressources disponibles localement et renforcer la création de valeur au sein de l'économie nationale.",
+    title: "Transformation locale",
+    text: "Des produits charcutiers et fromagers transformés localement par AVOMIC.",
   },
   {
-    title: "Développement des produits",
-    text: "Construire une offre charcutière et fromagère adaptée aux habitudes de consommation et aux exigences du marché.",
+    title: "Deux gammes complémentaires",
+    text: "Charcuterie et fromagerie réunies dans une même offre pour vos repas et approvisionnements.",
   },
   {
-    title: "Expansion commerciale",
-    text: "Développer progressivement les circuits de distribution et les partenariats avec les acteurs du commerce alimentaire.",
+    title: "Commandes et partenariats",
+    text: "Un contact direct pour les particuliers, commerces, restaurants et distributeurs.",
   },
 ];
 
 const transformationSteps = [
   {
-    title: "Sélection des matières premières",
-    text: "La qualité commence par le choix des matières premières. Leur sélection constitue une étape déterminante dans l'obtention de produits adaptés aux exigences de transformation.",
+    title: "Choix des matières premières",
+    text: "Des matières premières choisies en fonction de chaque préparation.",
   },
   {
-    title: "Maîtrise des procédés",
-    text: "Les différentes opérations de préparation, de transformation et d'élaboration sont adaptées aux caractéristiques des produits et aux objectifs de fabrication.",
+    title: "Préparation et transformation",
+    text: "Des étapes adaptées aux produits charcutiers et fromagers.",
   },
   {
     title: "Conservation et conditionnement",
-    text: "La conservation et le conditionnement occupent une place essentielle dans la préservation des caractéristiques des produits et leur mise à disposition sur le marché.",
+    text: "Des étapes essentielles avant la mise à disposition des produits.",
   },
   {
-    title: "Orientation marché",
-    text: "Notre démarche intègre les attentes des consommateurs et les besoins des circuits de distribution afin de développer une offre commerciale pertinente.",
+    title: "Besoins des clients",
+    text: "Une offre destinée aux particuliers et aux professionnels de l'alimentaire.",
   },
 ];
 
 const distributionSegments = [
   {
     title: "Distribution alimentaire",
-    text: "Nous souhaitons collaborer avec les commerces de détail, épiceries, supermarchés et points de vente spécialisés désireux de diversifier leur assortiment avec des produits issus de la transformation locale.",
+    text: "Commerces, épiceries, supermarchés et points de vente peuvent nous contacter pour référencer nos produits.",
   },
   {
     title: "Hôtellerie et restauration",
-    text: "Nous entendons développer des relations avec les hôtels, restaurants, traiteurs et établissements de restauration ayant des besoins réguliers en produits charcutiers et fromagers.",
+    text: "Hôtels, restaurants et traiteurs peuvent échanger avec AVOMIC sur leurs besoins en charcuterie et fromages.",
   },
   {
     title: "Grossistes et distributeurs",
-    text: "AVOMIC entend également explorer des partenariats avec les opérateurs commerciaux intéressés par le développement et la distribution de produits alimentaires transformés localement.",
+    text: "Grossistes et distributeurs : discutons des possibilités de commercialiser les produits AVOMIC.",
   },
 ];
 
@@ -109,23 +109,19 @@ function Index() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,oklch(0.35_0.12_27/0.55),transparent_55%)]" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-ink/20" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pb-36 lg:pt-40">
-          <p className="reveal text-[11px] font-semibold uppercase tracking-[0.3em] text-accent sm:text-xs sm:tracking-[0.4em]">
-            AVOMIC CHARCU START RDC | TRANSFORMATION AGROALIMENTAIRE
-          </p>
           <h1
-            className="reveal mt-6 max-w-5xl font-display text-4xl font-medium leading-[0.98] sm:text-5xl md:text-4xl lg:text-7xl xl:text-8xl"
+            className="reveal mt-0 max-w-5xl font-display text-4xl font-medium leading-[0.98] sm:text-5xl md:text-4xl lg:text-7xl xl:text-8xl"
             style={{ animationDelay: "120ms" }}
           >
-            L'excellence charcutière. Le savoir-faire fromager. Une signature congolaise.
+            Produits charcutiers et fromagers transformés localement.
           </h1>
           <p
             className="reveal mt-4 max-w-3xl text-base leading-relaxed opacity-85 sm:mt-6 lg:text-lg"
             style={{ animationDelay: "240ms" }}
           >
-            AVOMIC évolue dans la transformation et la commercialisation de produits charcutiers et
-            fromagers, avec une ambition claire : développer une offre locale compétitive, répondre
-            aux nouvelles exigences du marché alimentaire et valoriser le potentiel de transformation
-            agroalimentaire en République démocratique du Congo.
+            Saucisses, merguez, jambons et fromages : AVOMIC réunit deux gammes de produits
+            transformés localement. Particuliers et professionnels peuvent nous contacter directement
+            pour connaître les références disponibles et passer commande.
           </p>
           <div
             className="reveal mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
@@ -163,14 +159,14 @@ function Index() {
           {[
             {
               icon: Package,
-              k: "Activité",
-              v: "Transformation agroalimentaire",
+              k: "Spécialité",
+              v: "Charcuterie & fromagerie",
               href: "#maison",
             },
             {
               icon: Package,
-              k: "Nos gammes",
-              v: "Charcuterie & fromagerie",
+              k: "Nos clients",
+              v: "Particuliers & professionnels",
               href: "#gammes",
             },
             {
@@ -203,32 +199,24 @@ function Index() {
           <div>
             <Eyebrow>Présentation de l'entreprise</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-              Créer de la valeur locale à travers la transformation agroalimentaire.
+              Une offre locale de charcuterie et de fromages.
             </h2>
             <p className="mt-6 font-display text-xl leading-relaxed text-foreground sm:text-2xl">
-              Une vision entrepreneuriale tournée vers la qualité, la transformation et le
-              développement du marché congolais.
+              Deux gammes complémentaires, pour les particuliers comme pour les professionnels.
             </p>
             <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
               <p>
-                AVOMIC Charcu Start RDC est une entreprise agroalimentaire spécialisée dans la
-                transformation et la commercialisation de produits charcutiers et fromagers.
+                AVOMIC Charcu Start RDC transforme et commercialise des produits charcutiers et
+                fromagers. Notre offre comprend notamment des saucisses, des merguez, des jambons et
+                des fromages.
               </p>
               <p>
-                Notre démarche repose sur une conviction : le développement du secteur alimentaire
-                congolais passe aussi par la capacité à transformer localement les matières
-                premières, à développer des produits à valeur ajoutée et à construire des
-                entreprises capables de répondre durablement aux attentes du marché.
-              </p>
-              <p>
-                À travers ses activités, AVOMIC entend contribuer à l'évolution de l'offre
-                alimentaire locale, au développement des compétences de transformation et à
-                l'émergence de nouvelles opportunités commerciales dans la filière agroalimentaire.
+                Nous proposons ces produits aux ménages et aux professionnels qui recherchent une
+                offre locale pour leurs repas ou leurs approvisionnements.
               </p>
             </div>
             <p className="mt-6 border-l-2 border-primary pl-4 font-display text-xl italic text-foreground">
-              Notre ambition est de faire de la transformation locale un véritable levier de
-              développement économique et commercial.
+              Une offre locale, deux gammes et un contact direct pour vos commandes.
             </p>
           </div>
           <div className="photo-depth relative aspect-[4/3] overflow-hidden shadow-xl sm:aspect-[5/4]">
@@ -249,18 +237,16 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <Eyebrow>Notre vision</Eyebrow>
           <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Participer à la construction d'une industrie alimentaire locale plus compétitive.
+            Développer une offre locale qui répond aux besoins des clients.
           </h2>
           <div className="mt-8 max-w-4xl space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              Nous envisageons un marché agroalimentaire congolais dans lequel les entreprises
-              locales occupent une place croissante dans la production, la transformation et la
-              distribution des produits alimentaires.
+              AVOMIC transforme et commercialise des produits charcutiers et fromagers pour les
+              particuliers et les professionnels.
             </p>
             <p>
-              AVOMIC inscrit son développement dans cette dynamique, avec la volonté de consolider
-              son savoir-faire, d'élargir ses gammes et de développer des relations commerciales
-              durables avec les consommateurs et les professionnels.
+              Nous voulons mieux faire connaître nos gammes, répondre aux demandes et développer
+              des relations commerciales avec les acteurs de l'alimentaire.
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -282,13 +268,11 @@ function Index() {
           <div className="max-w-3xl">
             <Eyebrow light>Savoir-faire et processus de transformation</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-              La qualité se construit à chaque étape de transformation.
+              Des étapes adaptées à chaque produit.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-75 sm:text-lg">
-              Dans l'industrie agroalimentaire, la qualité du produit fini dépend de la maîtrise de
-              l'ensemble de la chaîne de transformation. De la sélection des matières premières au
-              conditionnement, chaque opération contribue aux caractéristiques du produit et à sa
-              conformité aux exigences de conservation et de commercialisation.
+              De la sélection des matières premières au conditionnement, AVOMIC adapte les étapes de
+              transformation aux produits charcutiers et fromagers et à leur commercialisation.
             </p>
           </div>
           <div className="mt-10 grid gap-px bg-ink-foreground/10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -331,13 +315,12 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <Eyebrow>Distribution et partenariats</Eyebrow>
           <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Des produits locaux. De nouvelles opportunités commerciales.
+            Une offre pour les particuliers et les professionnels.
           </h2>
           <p className="mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            AVOMIC souhaite développer des relations commerciales avec les différents acteurs de la
-            chaîne alimentaire. Notre approche s'adresse aussi bien aux consommateurs qu'aux
-            professionnels à la recherche de solutions d'approvisionnement en produits charcutiers
-            et fromagers.
+            Vous recherchez des produits charcutiers et fromagers pour votre commerce, restaurant ou
+            point de vente ? Contactez AVOMIC pour connaître les références disponibles et discuter
+            de vos besoins.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {distributionSegments.map((segment) => (
@@ -349,8 +332,8 @@ function Index() {
           </div>
           <div className="mt-10 flex flex-col items-start gap-5 border-t border-border pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl font-display text-xl sm:text-2xl">
-              Vous êtes distributeur, restaurateur ou acheteur professionnel ? Échangeons sur vos
-              besoins et les possibilités de collaboration.
+              Distributeur, restaurateur ou acheteur professionnel ? Parlons de vos besoins et de
+              nos produits.
             </p>
             <a
               href="#contact"
@@ -366,28 +349,21 @@ function Index() {
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
           <Eyebrow>Marché et opportunités</Eyebrow>
           <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Le potentiel de la transformation alimentaire en République démocratique du Congo.
+            Une offre locale de charcuterie et de fromages pour le marché congolais.
           </h2>
           <div className="mt-8 max-w-4xl space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              La croissance des besoins alimentaires, la diversification des habitudes de
-              consommation et les opportunités de développement des chaînes de valeur locales
-              ouvrent de nouvelles perspectives pour les entreprises de transformation
-              agroalimentaire en RDC.
+              Les ménages et les professionnels ont besoin de choix pour leurs repas et leurs
+              approvisionnements. AVOMIC propose des produits charcutiers et fromagers transformés
+              localement.
             </p>
             <p>
-              Dans ce contexte, le développement d'une offre locale structurée constitue un enjeu
-              économique et commercial important.
-            </p>
-            <p>
-              AVOMIC ambitionne de prendre part à cette évolution en développant ses activités dans
-              la transformation charcutière et fromagère, en consolidant ses capacités opérationnelles
-              et en élargissant progressivement ses débouchés commerciaux.
+              Nos deux gammes réunissent des références destinées à différents usages. Contactez-nous
+              pour connaître les produits disponibles et discuter de vos besoins.
             </p>
           </div>
           <p className="mt-8 border-l-2 border-primary pl-5 font-display text-2xl text-foreground sm:text-3xl">
-            Transformer localement, développer des marchés et contribuer à une économie alimentaire
-            plus productive.
+            Deux gammes locales, un contact direct pour vos commandes et approvisionnements.
           </p>
         </div>
       </section>
@@ -397,23 +373,17 @@ function Index() {
           <div>
             <Eyebrow>Engagement et ancrage local</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">
-              Une ambition entrepreneuriale ancrée dans le développement local.
+              Faire grandir l'offre AVOMIC par la transformation locale.
             </h2>
           </div>
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              Au-delà de la commercialisation de produits alimentaires, AVOMIC porte une ambition
-              de création de valeur au sein de l'économie congolaise.
+              AVOMIC transforme et commercialise des produits charcutiers et fromagers en RDC.
             </p>
             <p>
-              La transformation locale représente une opportunité de renforcer les activités
-              économiques, de développer les compétences techniques et de créer des passerelles
-              entre les producteurs de matières premières, les transformateurs et les circuits de
-              distribution.
-            </p>
-            <p>
-              Nous souhaitons inscrire notre développement dans une logique de collaboration, de
-              valorisation des ressources disponibles et de progression durable de notre activité.
+              En développant nos gammes et nos relations avec les commerces, restaurants et
+              distributeurs, nous voulons mieux répondre aux besoins d'approvisionnement de nos
+              clients.
             </p>
           </div>
         </div>
@@ -423,16 +393,15 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
           <Eyebrow>Contact et conversion commerciale</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-5xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
-            Donnons une nouvelle dimension à vos approvisionnements alimentaires.
+            Besoin de charcuterie ou de fromages pour vos repas ou votre activité ?
           </h2>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Vous souhaitez découvrir nos produits, passer une commande ou explorer une opportunité
-            de collaboration commerciale ?
+            Découvrez nos gammes, passez commande ou échangez avec AVOMIC sur vos besoins
+            d'approvisionnement.
           </p>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Notre équipe est disponible pour échanger avec les particuliers, les acheteurs
-            professionnels, les distributeurs et les partenaires intéressés par les activités
-            d'AVOMIC Charcu Start RDC.
+            Particuliers, commerces, restaurants et distributeurs : contactez-nous pour connaître
+            les références disponibles et demander une offre commerciale.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
@@ -510,14 +479,13 @@ function Index() {
             <p className="font-display text-3xl">AVOMIC</p>
             <p className="text-[10px] uppercase tracking-[0.35em] text-accent">Charcu Start RDC</p>
             <p className="mt-5 max-w-3xl text-sm leading-relaxed opacity-75">
-              AVOMIC Charcu Start RDC évolue dans la transformation et la commercialisation de
-              produits charcutiers et fromagers, avec une ambition : contribuer au développement
-              d'une offre agroalimentaire locale compétitive en République démocratique du Congo.
+              AVOMIC Charcu Start RDC transforme et commercialise des produits charcutiers et
+              fromagers pour les particuliers et les professionnels en RDC.
             </p>
           </div>
           <div className="md:text-right">
             <p className="font-display text-lg text-accent">
-              AVOMIC — La transformation locale au service de l'excellence alimentaire.
+              AVOMIC — Charcuterie et fromagerie transformées localement.
             </p>
             <p className="mt-3 text-xs opacity-60">© {2026} AVOMIC Charcu Start RDC</p>
           </div>

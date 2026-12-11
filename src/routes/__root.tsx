@@ -77,21 +77,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AVOMIC Charcu Start RDC — Transformation agroalimentaire" },
+      { title: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie" },
       {
         name: "description",
         content:
-          "AVOMIC évolue dans la transformation et la commercialisation de produits charcutiers et fromagers en République démocratique du Congo.",
+          "Découvrez les produits charcutiers et fromagers transformés localement par AVOMIC Charcu Start RDC. Contactez-nous pour vos commandes et approvisionnements.",
       },
 
       {
         property: "og:title",
-        content: "AVOMIC Charcu Start RDC — Transformation agroalimentaire",
+        content: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie",
       },
       {
         property: "og:description",
         content:
-          "AVOMIC évolue dans la transformation et la commercialisation de produits charcutiers et fromagers en République démocratique du Congo.",
+          "Deux gammes de produits transformés localement : charcuterie et fromagerie. Contactez AVOMIC pour vos commandes et approvisionnements.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
