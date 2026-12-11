@@ -1,17 +1,14 @@
-export type Product = { name: string; description: string };
+export type Product = { name: string };
 
 export const charcuterie: Product[] = [
-  {
-    name: "Saucisses",
-    description: "Écrivez-nous pour connaître les produits et formats disponibles.",
-  },
+  { name: "Saucisses fumées artisanales" },
+  { name: "Merguez & saucisses fraîches" },
+  { name: "Jambon cuit artisanal" },
+  { name: "Viandes assaisonnées & spécialités" },
 ];
 
 export const fromagerie: Product[] = [
-  {
-    name: "Fromages",
-    description: "Écrivez-nous pour connaître les produits et formats disponibles.",
-  },
+  { name: "Fromages" },
 ];
 
 export const contact = {
