@@ -1,24 +1,30 @@
-# AVOMIC Charcu
+# AVOMIC Charcu Start RDC
 
-A partir de ces contenus, cree-nous un site web parfait -en tous cas- et plus ultramoderne en vous inspirant du site de la tour eiffel ::: https://www.toureiffel.paris/fr
+Site vitrine d'AVOMIC Charcu Start RDC, entreprise de charcuterie fine et de fromagerie artisanale basée en République démocratique du Congo. Le site présente la maison, ses gammes, ses engagements qualité, ses circuits de distribution et ses coordonnées à Kinshasa et Lubumbashi.
 
-This project was built with [Lovable](https://lovable.dev).
+## Stack technique
 
-## Build with Lovable
+- React 19 et TypeScript
+- TanStack Start et TanStack Router
+- Vite 8 et Tailwind CSS 4
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/781ec207-5259-49d5-8c6b-0595b761e7d2).
+## Développement local
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prérequis : Node.js 22.18 ou version ultérieure et npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Le site est disponible à l'adresse indiquée par Vite, généralement `http://localhost:5173`.
+
+## Vérification et production
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+Le logo et le favicon de la marque se trouvent dans `public/`. Les visuels du site doivent également être hébergés dans `public/` et référencés par un chemin local afin de fonctionner sur tous les hébergeurs.
