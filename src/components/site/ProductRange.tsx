@@ -29,19 +29,19 @@ export function ProductRange() {
   const [tab, setTab] = useState<Key>("charcuterie");
   const r = ranges[tab];
   return (
-    <section id="gammes" className="scroll-mt-24 bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+    <section id="gammes" className="scroll-mt-20 bg-background py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">Nos gammes</p>
-        <div className="mt-4 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <h2 className="max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+        <div className="mt-4 flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-8">
+          <h2 className="max-w-3xl font-display text-balance text-3xl leading-[1.05] sm:text-4xl lg:text-5xl">
             Deux gammes locales pour vos repas et vos approvisionnements.
           </h2>
-          <p className="max-w-xl leading-relaxed text-muted-foreground">
+          <p className="order-2 max-w-xl leading-relaxed text-muted-foreground lg:order-none">
             Charcuterie et fromagerie : des produits AVOMIC pour les particuliers et les
             professionnels.
           </p>
           <div
-            className="flex w-full gap-1 rounded-full border border-border p-1 sm:w-auto sm:gap-2"
+            className="order-1 flex w-full gap-1 rounded-full border border-border p-1 sm:gap-2 lg:order-none lg:w-auto"
             role="tablist"
             aria-label="Choisir une gamme"
           >
@@ -54,7 +54,7 @@ export function ProductRange() {
                 aria-controls="range-panel"
                 aria-selected={tab === k}
                 onClick={() => setTab(k)}
-                className={`min-h-11 flex-1 rounded-full px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition sm:flex-none sm:px-6 sm:text-xs sm:tracking-[0.2em] ${tab === k ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`min-h-12 flex-1 rounded-full px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:flex-none sm:px-6 sm:text-xs sm:tracking-[0.2em] ${tab === k ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {k === "charcuterie" ? "Charcuterie" : "Fromagerie"}
               </button>
@@ -67,7 +67,7 @@ export function ProductRange() {
           id="range-panel"
           role="tabpanel"
           aria-labelledby={`tab-${tab}`}
-          className="reveal mt-10 grid gap-8 sm:mt-14 sm:gap-12 lg:grid-cols-[1.05fr_1fr]"
+          className="reveal mt-8 grid gap-6 sm:mt-14 sm:gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12"
         >
           <div className="photo-depth group relative overflow-hidden rounded-sm">
             <img
@@ -97,7 +97,7 @@ export function ProductRange() {
           href={`https://wa.me/${contact.whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
+          className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:mt-8 sm:w-auto sm:px-8 sm:tracking-[0.18em]"
         >
           Passer une commande
         </a>
