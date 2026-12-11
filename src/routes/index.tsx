@@ -33,9 +33,9 @@ export const Route = createFileRoute("/")({
         content: "Charcuterie fine et fromagerie artisanale made in RDC.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/avomic-logo.jpg" },
+      { property: "og:image", content: "/images/hero-assortiment.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/avomic-logo.jpg" },
+      { name: "twitter:image", content: "/images/hero-assortiment.jpg" },
     ],
   }),
   component: Index,
@@ -99,11 +99,14 @@ function Index() {
 
       {/* Ouverture plein écran */}
       <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink text-ink-foreground md:min-h-[100svh]">
+        <img
+          src="/images/hero-assortiment.jpg"
+          alt="Assortiment de saucisses artisanales et fromages AVOMIC"
+          fetchPriority="high"
+          className="hero-zoom absolute inset-0 size-full object-cover object-[center_55%] opacity-60"
+        />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,oklch(0.35_0.12_27/0.55),transparent_55%)]" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-ink/20" />
-        <div className="pointer-events-none absolute right-[8%] top-1/4 hidden w-[min(34vw,420px)] rotate-2 bg-white p-2 shadow-2xl lg:block">
-          <img src="/avomic-logo.jpg" alt="" className="w-full" />
-        </div>
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-28 pt-36 sm:px-6 sm:pb-36 sm:pt-40">
           <p className="reveal text-[11px] font-semibold uppercase tracking-[0.3em] text-accent sm:text-xs sm:tracking-[0.4em]">
             Kinshasa · Lubumbashi · RDC
@@ -202,13 +205,14 @@ function Index() {
               ))}
             </div>
           </div>
-          <div className="relative flex min-h-64 items-center justify-center bg-white p-5 shadow-2xl sm:min-h-80 sm:p-8">
+          <div className="relative aspect-[4/3] overflow-hidden shadow-2xl sm:aspect-[5/4]">
             <img
-              src="/avomic-logo.jpg"
-              alt="Logo officiel AVOMIC Charcu Start RDC"
-              className="w-full max-w-xl"
+              src="/images/assortiment-maison.jpg"
+              alt="Saucisses artisanales et fromages AVOMIC présentés sur une planche"
+              loading="lazy"
+              className="size-full object-cover"
             />
-            <div className="absolute -bottom-5 left-4 bg-primary px-5 py-3 text-primary-foreground sm:-bottom-8 sm:left-8 sm:px-8 sm:py-6">
+            <div className="absolute bottom-0 left-0 bg-primary px-5 py-3 text-primary-foreground sm:px-8 sm:py-6">
               <p className="font-display text-xl italic sm:text-3xl">
                 « Le goût authentique du terroir »
               </p>
@@ -234,6 +238,20 @@ function Index() {
                 <p className="mt-3 text-sm leading-relaxed opacity-75">{e.text}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
+            <img
+              src="/images/saucisses-pesee.jpg"
+              alt="Saucisses fumées AVOMIC pesées et prêtes à la vente"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <img
+              src="/images/produits-emballes.jpg"
+              alt="Emballages AVOMIC de saucisses fumées et de fromage"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -365,8 +383,9 @@ function Index() {
 
       <footer className="bg-ink py-14 text-ink-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
-          <div className="bg-white p-2">
-            <img src="/avomic-logo.jpg" alt="AVOMIC Charcu Start RDC" className="w-36 sm:w-44" />
+          <div className="text-center md:text-left">
+            <p className="font-display text-3xl">AVOMIC</p>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-accent">Charcu Start RDC</p>
           </div>
           <p className="text-sm opacity-60">
             © {2026} AVOMIC Charcu Start RDC · Charcuterie fine & fromagerie artisanale · RDC
