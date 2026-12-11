@@ -45,3 +45,6 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Site structure
+- One-page site in src/routes/index.tsx with anchor sections; shared pieces in src/components/site/, catalogue data in src/lib/catalogue.ts. Why: brochure site, single scroll like the reference.
