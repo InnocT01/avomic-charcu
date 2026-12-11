@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const nav = [
-  { href: "#maison", label: "La Maison" },
-  { href: "#gammes", label: "Nos gammes" },
-  { href: "#infos", label: "Infos pratiques" },
-  { href: "#savoir-faire", label: "Savoir-faire" },
-  { href: "#professionnels", label: "Professionnels" },
+  { href: "#maison", label: "AVOMIC" },
+  { href: "#gammes", label: "Produits" },
+  { href: "#photos", label: "Galerie" },
+  { href: "#commande", label: "Commander" },
   { href: "#contact", label: "Contact" },
 ];
 

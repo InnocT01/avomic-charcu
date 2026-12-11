@@ -1,18 +1,17 @@
 import { useState } from "react";
-import { charcuterie, fromagerie } from "@/lib/catalogue";
+import { charcuterie, contact, fromagerie } from "@/lib/catalogue";
 
 const ranges = {
   charcuterie: {
-    title: "Charcuterie fine & fumée",
-    intro: "Des viandes locales hachées, malaxées à froid, embossées puis fumées lentement.",
+    title: "Charcuterie",
+    intro: "Découvrez les produits proposés par AVOMIC.",
     image: "/images/saucisses-sous-vide.jpg",
     imageAlt: "Saucisses AVOMIC emballées sous vide sur une planche en bois",
     items: charcuterie,
   },
   fromagerie: {
-    title: "Fromagerie artisanale",
-    intro:
-      "Du lait naturel transformé dans notre cuve de 100 litres, pressé et affiné avec patience.",
+    title: "Fromagerie",
+    intro: "Découvrez les produits proposés par AVOMIC.",
     image: "/images/meules-fromage.jpg",
     imageAlt: "Meules de fromage AVOMIC emballées sous vide",
     items: fromagerie,
@@ -31,7 +30,7 @@ export function ProductRange() {
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">Nos gammes</p>
         <div className="mt-4 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <h2 className="max-w-2xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Le goût authentique du terroir congolais
+            Saucisses et fromages, à découvrir
           </h2>
           <div
             className="flex w-full gap-1 rounded-full border border-border p-1 sm:w-auto sm:gap-2"
@@ -62,12 +61,12 @@ export function ProductRange() {
           aria-labelledby={`tab-${tab}`}
           className="reveal mt-10 grid gap-8 sm:mt-14 sm:gap-12 lg:grid-cols-[1.05fr_1fr]"
         >
-          <div className="group relative overflow-hidden rounded-sm">
+          <div className="photo-depth group relative overflow-hidden rounded-sm">
             <img
               src={r.image}
               alt={r.imageAlt}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[4/5] lg:aspect-auto lg:h-full"
+              className="aspect-[4/3] w-full object-cover sm:aspect-[4/5] lg:aspect-auto lg:h-full"
             />
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent p-5 text-ink-foreground sm:p-8">
               <h3 className="font-display text-3xl sm:text-4xl">{r.title}</h3>
@@ -86,14 +85,19 @@ export function ProductRange() {
                     {p.name}
                   </h4>
                   <p className="mt-2 text-muted-foreground">{p.description}</p>
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-foreground/70">
-                    {p.pack}
-                  </p>
                 </div>
               </li>
             ))}
           </ul>
         </div>
+        <a
+          href={`https://wa.me/${contact.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
+        >
+          Demander les disponibilités
+        </a>
       </div>
     </section>
   );

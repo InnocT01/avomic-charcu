@@ -1,18 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDown,
-  Clock,
-  MapPin,
   Phone,
   Mail,
   MessageCircle,
-  Snowflake,
-  Flame,
   Package,
-  Truck,
-  Store,
-  Hotel,
-  ShoppingCart,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProductRange } from "@/components/site/ProductRange";
@@ -21,16 +13,16 @@ import { contact } from "@/lib/catalogue";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AVOMIC Charcu Start RDC — Charcuterie fine & fromagerie artisanale" },
+      { title: "AVOMIC Charcu Start RDC — Saucisses & fromages" },
       {
         name: "description",
         content:
-          "Saucisses fumées, jambon cuit et fromages affinés, produits localement à Kinshasa et Lubumbashi. Boutique, HORECA et supermarchés.",
+          "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC. Contactez-nous pour les disponibilités.",
       },
-      { property: "og:title", content: "AVOMIC Charcu Start RDC" },
+      { property: "og:title", content: "AVOMIC Charcu Start RDC — Saucisses & fromages" },
       {
         property: "og:description",
-        content: "Charcuterie fine et fromagerie artisanale made in RDC.",
+        content: "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/images/hero-assortiment.jpg" },
@@ -40,47 +32,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const engagements = [
-  {
-    icon: Flame,
-    title: "Transformation locale maîtrisée",
-    text: "Hachage, malaxage à froid, embossage, fumage et cuve de fromagerie de 100 litres.",
-  },
-  {
-    icon: Snowflake,
-    title: "Chaîne du froid continue",
-    text: "Conservation stricte entre 0 °C et -18 °C, soutenue par une autonomie énergétique hybride.",
-  },
-  {
-    icon: Package,
-    title: "Conditionnement professionnel",
-    text: "Emballage sous vide et étiquetage individuel : fraîcheur, sécurité et mise en rayon facile.",
-  },
-  {
-    icon: Truck,
-    title: "Approvisionnement flexible",
-    text: "Du détail en boutique aux commandes groupées B2B, des formats pour chaque besoin.",
-  },
-];
-
-const canaux = [
-  {
-    icon: Store,
-    title: "Boutique",
-    text: "Accueil des particuliers et commandes à emporter à Lubumbashi, secteur Golf / centre-ville.",
-  },
-  {
-    icon: Hotel,
-    title: "Hôtels, restaurants & traiteurs",
-    text: "Livraisons hebdomadaires programmées et tarifs préférentiels sur volume.",
-  },
-  {
-    icon: ShoppingCart,
-    title: "Supermarchés & épiceries fines",
-    text: "Produits préemballés sous vide avec code-barres, DLC et traçabilité par lot.",
-  },
-];
 
 function Eyebrow({ children, light }: { children: string; light?: boolean }) {
   return (
@@ -109,20 +60,20 @@ function Index() {
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-ink/20" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-28 pt-36 sm:px-6 sm:pb-36 sm:pt-40">
           <p className="reveal text-[11px] font-semibold uppercase tracking-[0.3em] text-accent sm:text-xs sm:tracking-[0.4em]">
-            Kinshasa · Lubumbashi · RDC
+            AVOMIC CHARCU START RDC
           </p>
           <h1
             className="reveal mt-6 max-w-4xl font-display text-5xl font-medium leading-[0.98] sm:text-6xl md:text-8xl lg:text-9xl"
             style={{ animationDelay: "120ms" }}
           >
-            L'art de la charcuterie, <em className="text-accent">le cœur</em> du Congo.
+            Saucisses & fromages, <em className="text-accent">à découvrir.</em>
           </h1>
           <p
             className="reveal mt-6 max-w-xl text-base leading-relaxed opacity-85 sm:mt-8 sm:text-lg"
             style={{ animationDelay: "240ms" }}
           >
-            Saucisses fumées, jambon cuit et fromages affinés, nés de viandes et de lait locaux,
-            sous vide et traçables.
+            Découvrez les produits proposés par AVOMIC. Contactez-nous pour connaître les références
+            et formats disponibles.
           </p>
           <div
             className="reveal mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4"
@@ -132,13 +83,15 @@ function Index() {
               href="#gammes"
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition hover:bg-primary/85 sm:px-8 sm:tracking-[0.25em]"
             >
-              Découvrir nos gammes
+              Découvrir les produits
             </a>
             <a
-              href="#contact"
+              href={`https://wa.me/${contact.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink-foreground/40 px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition hover:border-accent hover:text-accent sm:px-8 sm:tracking-[0.25em]"
             >
-              Passer commande
+              Écrire sur WhatsApp
             </a>
           </div>
         </div>
@@ -156,13 +109,27 @@ function Index() {
         id="infos"
         className="relative z-10 mx-auto mt-6 max-w-6xl scroll-mt-24 px-4 sm:px-6 md:-mt-20"
       >
-        <div className="grid divide-y divide-border bg-card shadow-2xl md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="grid divide-y divide-border bg-card shadow-xl md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
-            { icon: Clock, k: "Horaires", v: contact.hours },
-            { icon: MapPin, k: "Nos sites", v: "Gombe (Kinshasa) · Golf (Lubumbashi)" },
-            { icon: Truck, k: "Professionnels", v: "Livraison B2B sur réservation" },
+            { icon: Package, k: "Produits", v: "Saucisses & fromages", href: "#gammes" },
+            {
+              icon: MessageCircle,
+              k: "Disponibilités",
+              v: "À confirmer auprès d'AVOMIC",
+              href: `https://wa.me/${contact.whatsapp}`,
+            },
+            {
+              icon: Phone,
+              k: "Contact direct",
+              v: contact.phones[1],
+              href: `tel:${contact.phones[1]}`,
+            },
           ].map((i) => (
-            <div key={i.k} className="flex items-center gap-4 p-5 sm:p-7">
+            <a
+              key={i.k}
+              href={i.href}
+              className="flex items-center gap-4 p-5 transition-colors hover:bg-secondary sm:p-7"
+            >
               <i.icon className="size-6 shrink-0 text-primary sm:size-7" />
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
@@ -170,7 +137,7 @@ function Index() {
                 </p>
                 <p className="mt-1 break-words font-display text-base sm:text-xl">{i.v}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -181,41 +148,33 @@ function Index() {
           <div>
             <Eyebrow>La Maison</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-              Une alternative fraîche et traçable aux produits importés
+              Une maison de charcuterie et de fromagerie
             </h2>
             <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
-              Fondée et dirigée par <strong className="text-foreground">Terry Sangana</strong>,
-              AVOMIC Charcu Start RDC transforme les viandes locales en saucisses de plusieurs
-              gammes, et le lait naturel en fromages. Nous servons les ménages urbains, les hôtels,
-              les restaurants et les supermarchés avec des produits conformes aux normes d'hygiène
-              et de conservation.
+              AVOMIC Charcu Start RDC présente ses gammes de charcuterie et de fromagerie. Cette
+              page met en avant des saucisses et des fromages. Pour connaître les références et
+              formats disponibles, contactez directement AVOMIC.
             </p>
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-border pt-7 sm:mt-12 sm:gap-6 sm:pt-8">
-              {[
-                ["100 L", "cuve de fromagerie"],
-                ["-18 °C", "chaîne du froid"],
-                ["2", "villes servies"],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <p className="font-display text-3xl text-primary sm:text-4xl md:text-5xl">{n}</p>
-                  <p className="mt-1 text-[10px] uppercase leading-snug tracking-[0.1em] text-muted-foreground sm:text-xs sm:tracking-[0.15em]">
-                    {l}
-                  </p>
-                </div>
+            <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-7 sm:mt-12 sm:pt-8">
+              {["Saucisses", "Fromages", "Formats à confirmer"].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-border px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
+                >
+                  {item}
+                </span>
               ))}
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden shadow-2xl sm:aspect-[5/4]">
+          <div className="photo-depth relative aspect-[4/3] overflow-hidden shadow-xl sm:aspect-[5/4]">
             <img
               src="/images/assortiment-maison.jpg"
-              alt="Saucisses artisanales et fromages AVOMIC présentés sur une planche"
+              alt="Saucisses et fromages AVOMIC présentés sur une planche"
               loading="lazy"
               className="size-full object-cover"
             />
             <div className="absolute bottom-0 left-0 bg-primary px-5 py-3 text-primary-foreground sm:px-8 sm:py-6">
-              <p className="font-display text-xl italic sm:text-3xl">
-                « Le goût authentique du terroir »
-              </p>
+              <p className="font-display text-xl sm:text-3xl">Saucisses & fromages AVOMIC</p>
             </div>
           </div>
         </div>
@@ -223,92 +182,73 @@ function Index() {
 
       <ProductRange />
 
-      {/* Savoir-faire */}
-      <section id="savoir-faire" className="scroll-mt-24 bg-ink py-20 text-ink-foreground sm:py-28">
+      <section id="photos" className="scroll-mt-24 bg-ink py-20 text-ink-foreground sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <Eyebrow light>Engagements qualité & savoir-faire</Eyebrow>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            De l'atelier inox à votre table, sans rupture
-          </h2>
-          <div className="mt-10 grid gap-px bg-ink-foreground/10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
-            {engagements.map((e) => (
-              <div key={e.title} className="bg-ink p-8 transition hover:bg-ink-foreground/5">
-                <e.icon className="size-9 text-accent" />
-                <h3 className="mt-6 font-display text-2xl">{e.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed opacity-75">{e.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
-            <img
-              src="/images/saucisses-pesee.jpg"
-              alt="Saucisses fumées AVOMIC pesées et prêtes à la vente"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <img
-              src="/images/produits-emballes.jpg"
-              alt="Emballages AVOMIC de saucisses fumées et de fromage"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Professionnels */}
-      <section id="professionnels" className="scroll-mt-24 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <Eyebrow>Distribution</Eyebrow>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Particuliers comme professionnels, un circuit pour chacun
-          </h2>
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
-            {canaux.map((c) => (
-              <div
-                key={c.title}
-                className="group border-t-2 border-foreground pt-8 transition hover:border-primary"
-              >
-                <c.icon className="size-8 text-primary" />
-                <h3 className="mt-6 font-display text-3xl">{c.title}</h3>
-                <p className="mt-3 text-muted-foreground">{c.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Marché */}
-      <section className="bg-secondary py-20 sm:py-28">
-        <div className="mx-auto max-w-4xl px-5 sm:px-6">
-          <div>
-            <Eyebrow>Étude d'opportunité 2024–2025</Eyebrow>
+          <div className="max-w-3xl">
+            <Eyebrow light>En images</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-              Lubumbashi en tête de la demande
+              Les produits AVOMIC
             </h2>
-            <div className="mt-10 space-y-6 sm:mt-12">
-              {[
-                ["Lubumbashi", 53, "Marché prioritaire & ancrage Katanga"],
-                ["Kinshasa", 29.7, "Capitale & grand volume de distribution"],
-                ["Kasaï", 9.3, "Zone d'expansion commerciale"],
-              ].map(([city, pct, note]) => (
-                <div key={String(city)}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className="font-display text-xl sm:text-2xl">
-                      {city} <span className="text-sm text-muted-foreground">— {note}</span>
-                    </p>
-                    <p className="font-display text-3xl text-primary">
-                      {String(pct).replace(".", ",")} %
-                    </p>
-                  </div>
-                  <div className="mt-2 h-1.5 bg-border">
-                    <div className="h-full bg-primary" style={{ width: `${Number(pct)}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-6 text-sm text-muted-foreground">Total : 92 % de la demande ciblée.</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-75 sm:text-lg">
+              Retrouvez quelques images des saucisses et des fromages. Contactez-nous pour confirmer
+              les produits et formats disponibles.
+            </p>
           </div>
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
+            <figure className="photo-depth relative aspect-[4/3] overflow-hidden">
+              <img
+                src="/images/saucisses-pesee.jpg"
+                alt="Saucisses AVOMIC présentées sur une balance"
+                loading="lazy"
+                className="size-full object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-6 pb-5 pt-14 font-display text-2xl sm:text-3xl">
+                Saucisses
+              </figcaption>
+            </figure>
+            <figure className="photo-depth relative aspect-[4/3] overflow-hidden">
+              <img
+                src="/images/produits-emballes.jpg"
+                alt="Produits AVOMIC emballés"
+                loading="lazy"
+                className="size-full object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-6 pb-5 pt-14 font-display text-2xl sm:text-3xl">
+                Produits emballés
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="commande" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <Eyebrow>Commande</Eyebrow>
+          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+            Besoin d'une information ?
+          </h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
+            {[
+              ["01", "Choisissez", "Parcourez les photos et les gammes présentées."],
+              ["02", "Contactez AVOMIC", "Indiquez le produit qui vous intéresse."],
+              ["03", "Confirmez", "Demandez les disponibilités et les formats."],
+            ].map(([number, title, text]) => (
+              <div key={number} className="border-t border-border pt-5 sm:pt-7">
+                <p className="font-display text-3xl text-primary">{number}</p>
+                <h3 className="mt-3 font-display text-2xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            ))}
+          </div>
+          <a
+            href={`https://wa.me/${contact.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <MessageCircle aria-hidden="true" className="size-4" />
+            Contacter AVOMIC
+          </a>
         </div>
       </section>
 
@@ -317,23 +257,23 @@ function Index() {
         <div className="mx-auto max-w-5xl px-5 text-center sm:px-6">
           <Eyebrow>Contact & commandes</Eyebrow>
           <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
-            Goûtez la différence locale
+            Parlons de votre demande
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-            Une commande ou un partenariat HORECA ? Terry Sangana vous répond directement.
+            Pour connaître les produits disponibles ou poser une question, contactez AVOMIC.
           </p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <a
               href={`https://wa.me/${contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:bg-primary/85 sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
             >
               <MessageCircle className="size-4" /> WhatsApp
             </a>
             <a
               href={`mailto:${contact.email}`}
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition hover:border-primary hover:text-primary sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
             >
               <Mail className="size-4" /> E-mail
             </a>
@@ -348,7 +288,7 @@ function Index() {
                 <a
                   key={p}
                   href={`tel:${p}`}
-                  className="mt-1 block min-h-11 font-display text-2xl leading-11 hover:text-primary"
+                  className="mt-1 block min-h-11 font-display text-2xl leading-11 transition-colors hover:text-primary"
                 >
                   {p}
                 </a>
@@ -361,21 +301,24 @@ function Index() {
               </p>
               <a
                 href={`mailto:${contact.email}`}
-                className="mt-1 block min-h-11 break-all font-display text-xl leading-11 hover:text-primary"
+                className="mt-1 block min-h-11 break-all font-display text-xl leading-11 transition-colors hover:text-primary"
               >
                 {contact.email}
               </a>
             </div>
             <div className="bg-background p-6 sm:p-8">
-              <MapPin className="size-6 text-primary" />
+              <MessageCircle className="size-6 text-primary" />
               <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                Adresses
+                WhatsApp
               </p>
-              <p className="mt-1 font-display text-xl leading-snug">
-                Kinshasa (Gombe)
-                <br />
-                Lubumbashi (Quartier Golf)
-              </p>
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block min-h-11 font-display text-2xl leading-11 transition-colors hover:text-primary"
+              >
+                {contact.phones[1]}
+              </a>
             </div>
           </div>
         </div>
@@ -388,7 +331,7 @@ function Index() {
             <p className="text-[10px] uppercase tracking-[0.35em] text-accent">Charcu Start RDC</p>
           </div>
           <p className="text-sm opacity-60">
-            © {2026} AVOMIC Charcu Start RDC · Charcuterie fine & fromagerie artisanale · RDC
+            © {2026} AVOMIC Charcu Start RDC · Charcuterie & fromagerie
           </p>
         </div>
       </footer>

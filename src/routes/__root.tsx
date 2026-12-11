@@ -77,21 +77,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AVOMIC Charcu Start RDC — Charcuterie fine & fromagerie artisanale" },
+      { title: "AVOMIC Charcu Start RDC — Saucisses & fromages" },
       {
         name: "description",
-        content:
-          "Saucisses fumées, jambon et fromages affinés, produits en RDC à Kinshasa et Lubumbashi.",
+        content: "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC.",
       },
 
       {
         property: "og:title",
-        content: "AVOMIC Charcu Start RDC — Charcuterie fine & fromagerie artisanale",
+        content: "AVOMIC Charcu Start RDC — Saucisses & fromages",
       },
       {
         property: "og:description",
-        content:
-          "Saucisses fumées, jambon et fromages affinés, produits en RDC à Kinshasa et Lubumbashi.",
+        content: "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
