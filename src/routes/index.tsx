@@ -13,16 +13,17 @@ import { contact } from "@/lib/catalogue";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AVOMIC Charcu Start RDC — Saucisses & fromages" },
+      { title: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie" },
       {
         name: "description",
         content:
-          "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC. Contactez-nous pour les disponibilités.",
+          "Découvrez les produits charcutiers et fromagers transformés localement par AVOMIC Charcu Start RDC. Contactez-nous pour vos commandes et approvisionnements.",
       },
-      { property: "og:title", content: "AVOMIC Charcu Start RDC — Saucisses & fromages" },
+      { property: "og:title", content: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie" },
       {
         property: "og:description",
-        content: "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC.",
+        content:
+          "Deux gammes de produits transformés localement : charcuterie et fromagerie. Contactez AVOMIC pour vos commandes et approvisionnements.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/images/hero-assortiment.jpg" },
@@ -32,6 +33,55 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+const strategicAxes = [
+  {
+    title: "Transformation locale",
+    text: "Des produits charcutiers et fromagers transformés localement par AVOMIC.",
+  },
+  {
+    title: "Deux gammes complémentaires",
+    text: "Charcuterie et fromagerie réunies dans une même offre pour vos repas et approvisionnements.",
+  },
+  {
+    title: "Commandes et partenariats",
+    text: "Un contact direct pour les particuliers, commerces, restaurants et distributeurs.",
+  },
+];
+
+const transformationSteps = [
+  {
+    title: "Choix des matières premières",
+    text: "Des matières premières choisies en fonction de chaque préparation.",
+  },
+  {
+    title: "Préparation et transformation",
+    text: "Des étapes adaptées aux produits charcutiers et fromagers.",
+  },
+  {
+    title: "Conservation et conditionnement",
+    text: "Des étapes essentielles avant la mise à disposition des produits.",
+  },
+  {
+    title: "Besoins des clients",
+    text: "Une offre destinée aux particuliers et aux professionnels de l'alimentaire.",
+  },
+];
+
+const distributionSegments = [
+  {
+    title: "Distribution alimentaire",
+    text: "Commerces, épiceries, supermarchés et points de vente peuvent nous contacter pour référencer nos produits.",
+  },
+  {
+    title: "Hôtellerie et restauration",
+    text: "Hôtels, restaurants et traiteurs peuvent échanger avec AVOMIC sur leurs besoins en charcuterie et fromages.",
+  },
+  {
+    title: "Grossistes et distributeurs",
+    text: "Grossistes et distributeurs : discutons des possibilités de commercialiser les produits AVOMIC.",
+  },
+];
 
 function Eyebrow({ children, light }: { children: string; light?: boolean }) {
   return (
@@ -58,40 +108,36 @@ function Index() {
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,oklch(0.35_0.12_27/0.55),transparent_55%)]" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-ink/20" />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-28 pt-36 sm:px-6 sm:pb-36 sm:pt-40">
-          <p className="reveal text-[11px] font-semibold uppercase tracking-[0.3em] text-accent sm:text-xs sm:tracking-[0.4em]">
-            AVOMIC CHARCU START RDC
-          </p>
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pb-36 lg:pt-40">
           <h1
-            className="reveal mt-6 max-w-4xl font-display text-5xl font-medium leading-[0.98] sm:text-6xl md:text-8xl lg:text-9xl"
+            className="reveal mt-0 max-w-5xl font-display text-4xl font-medium leading-[0.98] sm:text-5xl md:text-4xl lg:text-7xl xl:text-8xl"
             style={{ animationDelay: "120ms" }}
           >
-            Saucisses & fromages, <em className="text-accent">à découvrir.</em>
+            Produits charcutiers et fromagers transformés localement.
           </h1>
           <p
-            className="reveal mt-6 max-w-xl text-base leading-relaxed opacity-85 sm:mt-8 sm:text-lg"
+            className="reveal mt-4 max-w-3xl text-base leading-relaxed opacity-85 sm:mt-6 lg:text-lg"
             style={{ animationDelay: "240ms" }}
           >
-            Découvrez les produits proposés par AVOMIC. Contactez-nous pour connaître les références
-            et formats disponibles.
+            Saucisses, merguez, jambons et fromages : AVOMIC réunit deux gammes de produits
+            transformés localement. Particuliers et professionnels peuvent nous contacter directement
+            pour connaître les références disponibles et passer commande.
           </p>
           <div
-            className="reveal mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4"
+            className="reveal mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
             style={{ animationDelay: "360ms" }}
           >
             <a
               href="#gammes"
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition hover:bg-primary/85 sm:px-8 sm:tracking-[0.25em]"
             >
-              Découvrir les produits
+              Explorer nos produits
             </a>
             <a
-              href={`https://wa.me/${contact.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#partenariats"
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink-foreground/40 px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition hover:border-accent hover:text-accent sm:px-8 sm:tracking-[0.25em]"
             >
-              Écrire sur WhatsApp
+              Développer un partenariat
             </a>
           </div>
         </div>
@@ -111,16 +157,21 @@ function Index() {
       >
         <div className="grid divide-y divide-border bg-card shadow-xl md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
-            { icon: Package, k: "Produits", v: "Saucisses & fromages", href: "#gammes" },
             {
-              icon: MessageCircle,
-              k: "Disponibilités",
-              v: "À confirmer auprès d'AVOMIC",
-              href: `https://wa.me/${contact.whatsapp}`,
+              icon: Package,
+              k: "Spécialité",
+              v: "Charcuterie & fromagerie",
+              href: "#maison",
+            },
+            {
+              icon: Package,
+              k: "Nos clients",
+              v: "Particuliers & professionnels",
+              href: "#gammes",
             },
             {
               icon: Phone,
-              k: "Contact direct",
+              k: "Contact",
               v: contact.phones[1],
               href: `tel:${contact.phones[1]}`,
             },
@@ -146,25 +197,27 @@ function Index() {
       <section id="maison" className="scroll-mt-24 py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
           <div>
-            <Eyebrow>La Maison</Eyebrow>
+            <Eyebrow>Présentation de l'entreprise</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-              Une maison de charcuterie et de fromagerie
+              Une offre locale de charcuterie et de fromages.
             </h2>
-            <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
-              AVOMIC Charcu Start RDC présente ses gammes de charcuterie et de fromagerie. Cette
-              page met en avant des saucisses et des fromages. Pour connaître les références et
-              formats disponibles, contactez directement AVOMIC.
+            <p className="mt-6 font-display text-xl leading-relaxed text-foreground sm:text-2xl">
+              Deux gammes complémentaires, pour les particuliers comme pour les professionnels.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-7 sm:mt-12 sm:pt-8">
-              {["Saucisses", "Fromages", "Formats à confirmer"].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-border px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
-                >
-                  {item}
-                </span>
-              ))}
+            <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
+              <p>
+                AVOMIC Charcu Start RDC transforme et commercialise des produits charcutiers et
+                fromagers. Notre offre comprend notamment des saucisses, des merguez, des jambons et
+                des fromages.
+              </p>
+              <p>
+                Nous proposons ces produits aux ménages et aux professionnels qui recherchent une
+                offre locale pour leurs repas ou leurs approvisionnements.
+              </p>
             </div>
+            <p className="mt-6 border-l-2 border-primary pl-4 font-display text-xl italic text-foreground">
+              Une offre locale, deux gammes et un contact direct pour vos commandes.
+            </p>
           </div>
           <div className="photo-depth relative aspect-[4/3] overflow-hidden shadow-xl sm:aspect-[5/4]">
             <img
@@ -180,19 +233,56 @@ function Index() {
         </div>
       </section>
 
+      <section id="vision" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <Eyebrow>Notre vision</Eyebrow>
+          <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+            Développer une offre locale qui répond aux besoins des clients.
+          </h2>
+          <div className="mt-8 max-w-4xl space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              AVOMIC transforme et commercialise des produits charcutiers et fromagers pour les
+              particuliers et les professionnels.
+            </p>
+            <p>
+              Nous voulons mieux faire connaître nos gammes, répondre aux demandes et développer
+              des relations commerciales avec les acteurs de l'alimentaire.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {strategicAxes.map((axis, index) => (
+              <article key={axis.title} className="border-t border-border pt-6 sm:pt-8">
+                <p className="font-display text-3xl text-primary">0{index + 1}</p>
+                <h3 className="mt-4 font-display text-2xl sm:text-3xl">{axis.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{axis.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ProductRange />
 
-      <section id="photos" className="scroll-mt-24 bg-ink py-20 text-ink-foreground sm:py-28">
+      <section id="savoir-faire" className="scroll-mt-24 bg-ink py-20 text-ink-foreground sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="max-w-3xl">
-            <Eyebrow light>En images</Eyebrow>
+            <Eyebrow light>Savoir-faire et processus de transformation</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-              Les produits AVOMIC
+              Des étapes adaptées à chaque produit.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-75 sm:text-lg">
-              Retrouvez quelques images des saucisses et des fromages. Contactez-nous pour confirmer
-              les produits et formats disponibles.
+              De la sélection des matières premières au conditionnement, AVOMIC adapte les étapes de
+              transformation aux produits charcutiers et fromagers et à leur commercialisation.
             </p>
+          </div>
+          <div className="mt-10 grid gap-px bg-ink-foreground/10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+            {transformationSteps.map((step, index) => (
+              <article key={step.title} className="bg-ink p-6 sm:p-8">
+                <p className="font-display text-3xl text-accent">0{index + 1}</p>
+                <h3 className="mt-5 font-display text-2xl">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed opacity-75">{step.text}</p>
+              </article>
+            ))}
           </div>
           <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
             <figure className="photo-depth relative aspect-[4/3] overflow-hidden">
@@ -221,61 +311,120 @@ function Index() {
         </div>
       </section>
 
-      <section id="commande" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
+      <section id="partenariats" className="scroll-mt-24 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <Eyebrow>Commande</Eyebrow>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Besoin d'une information ?
+          <Eyebrow>Distribution et partenariats</Eyebrow>
+          <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+            Une offre pour les particuliers et les professionnels.
           </h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
-            {[
-              ["01", "Choisissez", "Parcourez les photos et les gammes présentées."],
-              ["02", "Contactez AVOMIC", "Indiquez le produit qui vous intéresse."],
-              ["03", "Confirmez", "Demandez les disponibilités et les formats."],
-            ].map(([number, title, text]) => (
-              <div key={number} className="border-t border-border pt-5 sm:pt-7">
-                <p className="font-display text-3xl text-primary">{number}</p>
-                <h3 className="mt-3 font-display text-2xl">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-              </div>
+          <p className="mt-6 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Vous recherchez des produits charcutiers et fromagers pour votre commerce, restaurant ou
+            point de vente ? Contactez AVOMIC pour connaître les références disponibles et discuter
+            de vos besoins.
+          </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {distributionSegments.map((segment) => (
+              <article key={segment.title} className="border-t border-border pt-6 sm:pt-8">
+                <h3 className="font-display text-2xl sm:text-3xl">{segment.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{segment.text}</p>
+              </article>
             ))}
           </div>
-          <a
-            href={`https://wa.me/${contact.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <MessageCircle aria-hidden="true" className="size-4" />
-            Contacter AVOMIC
-          </a>
+          <div className="mt-10 flex flex-col items-start gap-5 border-t border-border pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl font-display text-xl sm:text-2xl">
+              Distributeur, restaurateur ou acheteur professionnel ? Parlons de vos besoins et de
+              nos produits.
+            </p>
+            <a
+              href="#contact"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-primary px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
+            >
+              Discuter d'un partenariat commercial
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-5 text-center sm:px-6">
-          <Eyebrow>Contact & commandes</Eyebrow>
-          <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
-            Parlons de votre demande
+      <section id="marche" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6">
+          <Eyebrow>Marché et opportunités</Eyebrow>
+          <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+            Une offre locale de charcuterie et de fromages pour le marché congolais.
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-            Pour connaître les produits disponibles ou poser une question, contactez AVOMIC.
+          <div className="mt-8 max-w-4xl space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              Les ménages et les professionnels ont besoin de choix pour leurs repas et leurs
+              approvisionnements. AVOMIC propose des produits charcutiers et fromagers transformés
+              localement.
+            </p>
+            <p>
+              Nos deux gammes réunissent des références destinées à différents usages. Contactez-nous
+              pour connaître les produits disponibles et discuter de vos besoins.
+            </p>
+          </div>
+          <p className="mt-8 border-l-2 border-primary pl-5 font-display text-2xl text-foreground sm:text-3xl">
+            Deux gammes locales, un contact direct pour vos commandes et approvisionnements.
           </p>
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
+        </div>
+      </section>
+
+      <section id="engagement" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <div>
+            <Eyebrow>Engagement et ancrage local</Eyebrow>
+            <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">
+              Faire grandir l'offre AVOMIC par la transformation locale.
+            </h2>
+          </div>
+          <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              AVOMIC transforme et commercialise des produits charcutiers et fromagers en RDC.
+            </p>
+            <p>
+              En développant nos gammes et nos relations avec les commerces, restaurants et
+              distributeurs, nous voulons mieux répondre aux besoins d'approvisionnement de nos
+              clients.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
+          <Eyebrow>Contact et conversion commerciale</Eyebrow>
+          <h2 className="mx-auto mt-4 max-w-5xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
+            Besoin de charcuterie ou de fromages pour vos repas ou votre activité ?
+          </h2>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            Découvrez nos gammes, passez commande ou échangez avec AVOMIC sur vos besoins
+            d'approvisionnement.
+          </p>
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Particuliers, commerces, restaurants et distributeurs : contactez-nous pour connaître
+            les références disponibles et demander une offre commerciale.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
-              href={`https://wa.me/${contact.whatsapp}`}
+              href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite passer une commande.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
             >
-              <MessageCircle className="size-4" /> WhatsApp
+              <MessageCircle className="size-4" /> Passer une commande
             </a>
             <a
-              href={`mailto:${contact.email}`}
+              href={`mailto:${contact.email}?subject=${encodeURIComponent("Demande d'offre commerciale")}`}
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
             >
-              <Mail className="size-4" /> E-mail
+              <Mail className="size-4" /> Demander une offre commerciale
+            </a>
+            <a
+              href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite devenir partenaire d'AVOMIC Charcu Start RDC.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
+            >
+              <MessageCircle className="size-4" /> Devenir partenaire
             </a>
           </div>
           <div className="mt-16 grid gap-px bg-border text-left sm:grid-cols-3">
@@ -325,14 +474,21 @@ function Index() {
       </section>
 
       <footer className="bg-ink py-14 text-ink-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
-          <div className="text-center md:text-left">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] md:items-end">
+          <div>
             <p className="font-display text-3xl">AVOMIC</p>
             <p className="text-[10px] uppercase tracking-[0.35em] text-accent">Charcu Start RDC</p>
+            <p className="mt-5 max-w-3xl text-sm leading-relaxed opacity-75">
+              AVOMIC Charcu Start RDC transforme et commercialise des produits charcutiers et
+              fromagers pour les particuliers et les professionnels en RDC.
+            </p>
           </div>
-          <p className="text-sm opacity-60">
-            © {2026} AVOMIC Charcu Start RDC · Charcuterie & fromagerie
-          </p>
+          <div className="md:text-right">
+            <p className="font-display text-lg text-accent">
+              AVOMIC — Charcuterie et fromagerie transformées localement.
+            </p>
+            <p className="mt-3 text-xs opacity-60">© {2026} AVOMIC Charcu Start RDC</p>
+          </div>
         </div>
       </footer>
       <a

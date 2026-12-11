@@ -77,19 +77,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AVOMIC Charcu Start RDC — Saucisses & fromages" },
+      { title: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie" },
       {
         name: "description",
-        content: "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC.",
+        content:
+          "Découvrez les produits charcutiers et fromagers transformés localement par AVOMIC Charcu Start RDC. Contactez-nous pour vos commandes et approvisionnements.",
       },
 
       {
         property: "og:title",
-        content: "AVOMIC Charcu Start RDC — Saucisses & fromages",
+        content: "AVOMIC Charcu Start RDC — Charcuterie et fromagerie",
       },
       {
         property: "og:description",
-        content: "Découvrez les saucisses et les fromages proposés par AVOMIC Charcu Start RDC.",
+        content:
+          "Deux gammes de produits transformés localement : charcuterie et fromagerie. Contactez AVOMIC pour vos commandes et approvisionnements.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

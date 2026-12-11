@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const nav = [
-  { href: "#maison", label: "AVOMIC" },
+  { href: "#maison", label: "Entreprise" },
+  { href: "#vision", label: "Vision" },
   { href: "#gammes", label: "Produits" },
-  { href: "#photos", label: "Galerie" },
-  { href: "#commande", label: "Commander" },
+  { href: "#savoir-faire", label: "Savoir-faire" },
+  { href: "#partenariats", label: "Partenariats" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -46,10 +47,10 @@ export function SiteHeader() {
           ))}
         </nav>
         <a
-          href="#contact"
+          href="#partenariats"
           className="hidden rounded-full bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:bg-primary/85 lg:inline-flex"
         >
-          Commander
+          Devenir partenaire
         </a>
         <button
           type="button"
@@ -81,11 +82,11 @@ export function SiteHeader() {
             ))}
           </div>
           <a
-            href="#contact"
+            href="#partenariats"
             onClick={() => setOpen(false)}
             className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground"
           >
-            Commander
+            Devenir partenaire
           </a>
         </nav>
       )}
