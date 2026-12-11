@@ -13,14 +13,6 @@ export const fromagerie: Product[] = [
   { name: "Fromage frais & spécialités laitières", description: "Fromage blanc fermier et préparations laitières fraîches pour restauration et ménages.", pack: "Pot hermétique · 250 g / 500 g" },
 ];
 
-export const allocation = [
-  { label: "Équipements de transformation", detail: "Hachoir industriel, mélangeur, poussoir, cuve de fromagerie 100 L et fumoir.", usd: 18500, pct: 28.5 },
-  { label: "Aménagement & énergie", detail: "Mise aux normes sanitaires, groupe électrogène 20 kVA et garantie locative.", usd: 16500, pct: 25.4 },
-  { label: "Chaîne du froid & vitrine", detail: "Chambre froide, vitrine réfrigérée et machine sous vide.", usd: 14000, pct: 21.5 },
-  { label: "Fonds de roulement (3 mois)", detail: "Viandes locales, lait naturel, épices, boyaux et charges de lancement.", usd: 13000, pct: 20.0 },
-  { label: "Structure juridique & agréments", detail: "GUCE, RCCM, agréments sanitaires et identité de marque.", usd: 3000, pct: 4.6 },
-];
-
 export const contact = {
   phones: ["0842549469", "0858720302"],
   whatsapp: "243858720302",

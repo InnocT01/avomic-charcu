@@ -6,7 +6,6 @@ const nav = [
   { href: "#gammes", label: "Nos gammes" },
   { href: "#savoir-faire", label: "Savoir-faire" },
   { href: "#professionnels", label: "Professionnels" },
-  { href: "#investir", label: "Investir" },
   { href: "#contact", label: "Contact" },
 ];
 

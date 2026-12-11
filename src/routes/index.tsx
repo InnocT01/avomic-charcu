@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Clock, MapPin, Phone, Mail, MessageCircle, Snowflake, Flame, Package, Truck, Store, Hotel, ShoppingCart } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProductRange } from "@/components/site/ProductRange";
-import { allocation, contact } from "@/lib/catalogue";
+import { contact } from "@/lib/catalogue";
 import planche from "@/assets/planche-degustation.jpeg.asset.json";
 import gamme from "@/assets/gamme-marque.png.asset.json";
 import exposes from "@/assets/produits-exposes.jpeg.asset.json";
@@ -35,8 +35,6 @@ const canaux = [
   { icon: Hotel, title: "Hôtels, restaurants & traiteurs", text: "Livraisons hebdomadaires programmées et tarifs préférentiels sur volume." },
   { icon: ShoppingCart, title: "Supermarchés & épiceries fines", text: "Produits préemballés sous vide avec code-barres, DLC et traçabilité par lot." },
 ];
-
-const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
 
 function Eyebrow({ children, light }: { children: string; light?: boolean }) {
   return <p className={`text-xs font-semibold uppercase tracking-[0.35em] ${light ? "text-accent" : "text-primary"}`}>{children}</p>;
@@ -173,44 +171,12 @@ function Index() {
         </div>
       </section>
 
-      {/* Investir */}
-      <section id="investir" className="bg-ink py-28 text-ink-foreground">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <Eyebrow light>Investir avec nous</Eyebrow>
-              <h2 className="mt-4 font-display text-5xl leading-[1.05] md:text-6xl">Un plan clé en main</h2>
-              <div className="mt-10 flex gap-10">
-                <div><p className="font-display text-6xl text-accent">65 000 $</p><p className="mt-1 text-xs uppercase tracking-[0.2em] opacity-70">investissement initial</p></div>
-                <div><p className="font-display text-6xl text-accent">22 mois</p><p className="mt-1 text-xs uppercase tracking-[0.2em] opacity-70">retour estimé</p></div>
-              </div>
-              <p className="mt-10 leading-relaxed opacity-75">Un modèle hybride B2B & B2C : contrats récurrents avec l'HORECA et la grande distribution, ventes directes à forte marge en boutique, et partenariats directs avec les éleveurs et producteurs laitiers locaux.</p>
-            </div>
-            <ul className="divide-y divide-ink-foreground/10 border-y border-ink-foreground/10">
-              {allocation.map((a) => (
-                <li key={a.label} className="py-6">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-display text-2xl">{a.label}</h3>
-                    <p className="shrink-0 font-display text-2xl text-accent">{fmt(a.usd)} $</p>
-                  </div>
-                  <p className="mt-1 text-sm opacity-65">{a.detail}</p>
-                  <div className="mt-3 flex items-center gap-3">
-                    <div className="h-1 flex-1 bg-ink-foreground/10"><div className="h-full bg-accent" style={{ width: `${a.pct * 3.5}%` }} /></div>
-                    <span className="w-14 text-right text-xs opacity-70">{String(a.pct).replace(".", ",")} %</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Contact */}
       <section id="contact" className="py-28">
         <div className="mx-auto max-w-5xl px-6 text-center">
           <Eyebrow>Contact & commandes</Eyebrow>
           <h2 className="mt-4 font-display text-5xl leading-[1.05] md:text-7xl">Goûtez la différence locale</h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Une commande, un partenariat HORECA ou un projet d'investissement ? Terry Sangana vous répond directement.</p>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Une commande ou un partenariat HORECA ? Terry Sangana vous répond directement.</p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.25em] text-primary-foreground transition hover:bg-primary/85"><MessageCircle className="size-4" /> WhatsApp</a>
             <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.25em] transition hover:border-primary hover:text-primary"><Mail className="size-4" /> E-mail</a>
