@@ -5,12 +5,16 @@ const ranges = {
   charcuterie: {
     title: "Charcuterie fine & fumée",
     intro: "Des viandes locales hachées, malaxées à froid, embossées puis fumées lentement.",
+    image: "/images/saucisses-sous-vide.jpg",
+    imageAlt: "Saucisses AVOMIC emballées sous vide sur une planche en bois",
     items: charcuterie,
   },
   fromagerie: {
     title: "Fromagerie artisanale",
     intro:
       "Du lait naturel transformé dans notre cuve de 100 litres, pressé et affiné avec patience.",
+    image: "/images/meules-fromage.jpg",
+    imageAlt: "Meules de fromage AVOMIC emballées sous vide",
     items: fromagerie,
   },
 } as const;
@@ -58,15 +62,16 @@ export function ProductRange() {
           aria-labelledby={`tab-${tab}`}
           className="reveal mt-10 grid gap-8 sm:mt-14 sm:gap-12 lg:grid-cols-[1.05fr_1fr]"
         >
-          <div className="flex min-h-64 flex-col items-center justify-center gap-6 bg-secondary p-6 text-center sm:min-h-80 sm:p-10">
+          <div className="group relative overflow-hidden rounded-sm">
             <img
-              src="/avomic-logo.jpg"
-              alt="Logo officiel AVOMIC Charcu Start RDC"
-              className="w-full max-w-md"
+              src={r.image}
+              alt={r.imageAlt}
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[4/5] lg:aspect-auto lg:h-full"
             />
-            <div>
+            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent p-5 text-ink-foreground sm:p-8">
               <h3 className="font-display text-3xl sm:text-4xl">{r.title}</h3>
-              <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{r.intro}</p>
+              <p className="mt-2 max-w-md text-sm opacity-85">{r.intro}</p>
             </div>
           </div>
           <ul className="divide-y divide-border border-y border-border">
