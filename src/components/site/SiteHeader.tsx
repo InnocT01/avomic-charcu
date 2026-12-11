@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 const nav = [
   { href: "#maison", label: "La Maison" },
   { href: "#gammes", label: "Nos gammes" },
+  { href: "#infos", label: "Infos pratiques" },
   { href: "#savoir-faire", label: "Savoir-faire" },
   { href: "#professionnels", label: "Professionnels" },
   { href: "#contact", label: "Contact" },
@@ -27,31 +28,66 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 text-ink-foreground">
-        <a href="#top" className="flex shrink-0 flex-col leading-none">
-          <span className="font-display text-3xl font-semibold tracking-wide">AVOMIC</span>
-          <span className="text-[10px] uppercase tracking-[0.35em] text-accent">Charcu Start RDC</span>
+        <a
+          href="#top"
+          aria-label="AVOMIC Charcu Start RDC, accueil"
+          className="flex shrink-0 bg-white p-1.5"
+        >
+          <img src="/avomic-logo.jpg" alt="" className="h-10 w-32 object-contain sm:h-12 sm:w-40" />
         </a>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="text-xs font-medium uppercase tracking-[0.2em] opacity-85 transition hover:text-accent hover:opacity-100">
+            <a
+              key={n.href}
+              href={n.href}
+              className="text-xs font-medium uppercase tracking-[0.2em] opacity-85 transition hover:text-accent hover:opacity-100"
+            >
               {n.label}
             </a>
           ))}
         </nav>
-        <a href="#contact" className="hidden rounded-full bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:bg-primary/85 lg:inline-flex">
+        <a
+          href="#contact"
+          className="hidden rounded-full bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:bg-primary/85 lg:inline-flex"
+        >
           Commander
         </a>
-        <button type="button" className="lg:hidden" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen(!open)}>
+        <button
+          type="button"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
+          aria-controls="navigation-mobile"
+          onClick={() => setOpen(!open)}
+        >
           {open ? <X className="size-7" /> : <Menu className="size-7" />}
         </button>
       </div>
       {open && (
-        <nav className="flex flex-col gap-1 px-6 pb-6 pt-4 text-ink-foreground lg:hidden" aria-label="Navigation mobile">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-ink-foreground/10 py-3 font-display text-2xl">
-              {n.label}
-            </a>
-          ))}
+        <nav
+          id="navigation-mobile"
+          className="max-h-[calc(100svh-5rem)] overflow-y-auto px-6 pb-6 pt-4 text-ink-foreground lg:hidden"
+          aria-label="Navigation mobile"
+        >
+          <div className="flex flex-col gap-1">
+            {nav.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-12 items-center border-b border-ink-foreground/10 py-3 font-display text-2xl"
+              >
+                {n.label}
+              </a>
+            ))}
+          </div>
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground"
+          >
+            Commander
+          </a>
         </nav>
       )}
     </header>
