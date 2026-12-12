@@ -8,6 +8,10 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProductRange } from "@/components/site/ProductRange";
+import { ShopSection } from "@/components/site/ShopSection";
+import { ActivitiesSection } from "@/components/site/ActivitiesSection";
+import { FacebookCta } from "@/components/site/FacebookCta";
+import { CartDrawer } from "@/components/site/CartDrawer";
 import { contact } from "@/lib/catalogue";
 
 export const Route = createFileRoute("/")({
@@ -263,6 +267,8 @@ function Index() {
 
       <ProductRange />
 
+      <ShopSection />
+
       <section id="savoir-faire" className="scroll-mt-24 bg-ink py-20 text-ink-foreground sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="max-w-3xl">
@@ -389,6 +395,9 @@ function Index() {
         </div>
       </section>
 
+      <ActivitiesSection />
+      <FacebookCta />
+
       <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
           <Eyebrow>Contact et conversion commerciale</Eyebrow>
@@ -473,6 +482,7 @@ function Index() {
         </div>
       </section>
 
+      <CartDrawer />
       <footer className="bg-ink py-14 text-ink-foreground">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] md:items-end">
           <div>

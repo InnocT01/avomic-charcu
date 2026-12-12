@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { CartButton } from "./CartDrawer";
 
 const nav = [
   { href: "#maison", label: "Entreprise" },
   { href: "#vision", label: "Vision" },
   { href: "#gammes", label: "Produits" },
+  { href: "#boutique", label: "Boutique" },
+  { href: "#activites", label: "Activités" },
   { href: "#savoir-faire", label: "Savoir-faire" },
   { href: "#partenariats", label: "Partenariats" },
   { href: "#contact", label: "Contact" },
@@ -31,9 +34,9 @@ export function SiteHeader() {
         <a
           href="#top"
           aria-label="AVOMIC Charcu Start RDC, accueil"
-          className="flex shrink-0 bg-white p-1.5"
+          className="flex shrink-0 overflow-hidden rounded-sm"
         >
-          <img src="/avomic-logo.jpg" alt="" className="h-10 w-32 object-contain sm:h-12 sm:w-40" />
+          <img src="/avomic-logo.jpg" alt="" className="size-12 object-cover sm:size-14" />
         </a>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
           {nav.map((n) => (
@@ -52,6 +55,8 @@ export function SiteHeader() {
         >
           Devenir partenaire
         </a>
+        <div className="flex items-center gap-2">
+        <CartButton />
         <button
           type="button"
           className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
@@ -62,6 +67,7 @@ export function SiteHeader() {
         >
           {open ? <X className="size-7" /> : <Menu className="size-7" />}
         </button>
+        </div>
       </div>
       {open && (
         <nav
