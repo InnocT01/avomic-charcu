@@ -418,6 +418,26 @@ function Index() {
         </div>
       </section>
 
+      <section id="video" className="scroll-mt-20 bg-secondary py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Eyebrow>AVOMIC en vidéo</Eyebrow>
+          <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+            Découvrez AVOMIC en images.
+          </h2>
+          <div className="mt-8 aspect-video overflow-hidden rounded-sm bg-ink shadow-xl sm:mt-10">
+            <iframe
+              className="size-full border-0"
+              src="https://www.youtube-nocookie.com/embed/yOCGngf5BUw"
+              title="Vidéo AVOMIC CHARCU STARTRDC"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
           <Eyebrow>Contact et conversion commerciale</Eyebrow>

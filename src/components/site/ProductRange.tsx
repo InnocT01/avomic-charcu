@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { charcuterie, contact, fromagerie } from "@/lib/catalogue";
+import { charcuterie, contact, fromagerie, productPrices } from "@/lib/catalogue";
 
 const ranges = {
   charcuterie: {
@@ -10,6 +10,7 @@ const ranges = {
     image: "/images/saucisses-sous-vide.jpg",
     imageAlt: "Saucisses AVOMIC emballées sous vide sur une planche en bois",
     items: charcuterie,
+    prices: productPrices.charcuterie,
   },
   fromagerie: {
     title: "Des fromages issus de la gamme AVOMIC.",
@@ -19,6 +20,7 @@ const ranges = {
     image: "/images/meules-fromage.jpg",
     imageAlt: "Meules de fromage AVOMIC emballées sous vide",
     items: fromagerie,
+    prices: productPrices.fromagerie,
   },
 } as const;
 
@@ -83,6 +85,22 @@ export function ProductRange() {
           <div className="flex flex-col justify-center">
             <h3 className="font-display text-3xl leading-tight sm:text-4xl">{r.title}</h3>
             <p className="mt-5 leading-relaxed text-muted-foreground">{r.description}</p>
+            <div className="mt-6 rounded-sm bg-secondary p-4 sm:p-5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                Formats et prix
+              </h4>
+              <dl className="mt-2 divide-y divide-border">
+                {r.prices.map((option) => (
+                  <div
+                    key={option.label}
+                    className="flex items-center justify-between gap-3 py-3"
+                  >
+                    <dt className="text-sm leading-relaxed text-foreground">{option.label}</dt>
+                    <dd className="shrink-0 font-semibold text-primary">{option.price}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <ul className="mt-6 divide-y divide-border border-y border-border">
               {r.items.map((p, i) => (
                 <li key={p.name} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 py-4 sm:gap-6">
