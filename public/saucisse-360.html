@@ -179,6 +179,8 @@
   if (typeof THREE === 'undefined') return;
 
   var img = new Image();
+  // L'iframe isolée a une origine opaque : CORS permet d'utiliser l'image comme texture WebGL.
+  img.crossOrigin = 'anonymous';
   img.onload = function () { try { init(); } catch (e) { console.error(e); } };
   img.src = PHOTO;
 
