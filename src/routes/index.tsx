@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProductRange } from "@/components/site/ProductRange";
+import { Sausage360Section } from "@/components/site/Sausage360Section";
 import { ShopSection } from "@/components/site/ShopSection";
 import { ActivitiesSection } from "@/components/site/ActivitiesSection";
 import { FacebookCta } from "@/components/site/FacebookCta";
@@ -225,6 +226,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <Sausage360Section />
 
       {/* La maison */}
       <section id="maison" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
