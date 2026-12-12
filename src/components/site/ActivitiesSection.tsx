@@ -4,6 +4,7 @@ import a3 from "@/assets/activites/clients-degustation.jpg.asset.json";
 import a4 from "@/assets/activites/saucisses-presentees.jpg.asset.json";
 import a5 from "@/assets/activites/livraison.jpg.asset.json";
 import a6 from "@/assets/activites/saucisses-croustillantes.jpg.asset.json";
+import a7 from "@/assets/activites/notre-store.jpg.asset.json";
 
 const photos = [
   { src: a1.url, alt: "Stand AVOMIC Charcu lors d'une exposition", label: "Exposition" },
@@ -12,6 +13,7 @@ const photos = [
   { src: a4.url, alt: "Saucisses AVOMIC présentées sur le stand", label: "Nos produits" },
   { src: a5.url, alt: "Livraison des produits AVOMIC", label: "Livraison" },
   { src: a6.url, alt: "Saucisses croustillantes AVOMIC", label: "Saveurs" },
+  { src: a7.url, alt: "La boutique AVOMIC et ses vitrines réfrigérées de saucisses", label: "Notre boutique" },
 ];
 
 export function ActivitiesSection() {
