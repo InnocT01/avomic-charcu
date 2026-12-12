@@ -1,13 +1,11 @@
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
-import { contact } from "@/lib/catalogue";
+import { contact, formatUSD, shopProducts } from "@/lib/catalogue";
 import {
   cartCount,
   cartTotal,
-  formatFC,
   orderMessage,
   setCartOpen,
   setQty,
-  shopProducts,
   useCart,
   useCartOpen,
 } from "@/lib/cart";
@@ -61,7 +59,7 @@ export function CartDrawer() {
               <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4">
                 <div className="min-w-0">
                   <p className="font-display text-xl">{p.name}</p>
-                  <p className="text-sm text-muted-foreground">{formatFC(p.price)} / unité</p>
+                  <p className="text-sm text-muted-foreground">{formatUSD(p.price)} / unité</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button type="button" aria-label="Retirer un" className="grid size-9 place-items-center rounded-full border border-border" onClick={() => setQty(p.id, (cart[p.id] ?? 0) - 1)}>
@@ -79,7 +77,7 @@ export function CartDrawer() {
         <div className="mt-auto border-t border-border pt-5">
           <div className="flex items-baseline justify-between">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Total</span>
-            <span className="font-display text-3xl">{formatFC(total)}</span>
+            <span className="font-display text-3xl">{formatUSD(total)}</span>
           </div>
           <a
             href={items.length ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(orderMessage(cart))}` : undefined}

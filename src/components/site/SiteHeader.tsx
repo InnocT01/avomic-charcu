@@ -7,7 +7,7 @@ const nav = [
   { href: "#vision", label: "Vision" },
   { href: "#gammes", label: "Produits" },
   { href: "#boutique", label: "Boutique" },
-  { href: "#activites", label: "Activités" },
+  { href: "#activites", label: "En images" },
   { href: "#savoir-faire", label: "Savoir-faire" },
   { href: "#partenariats", label: "Partenariats" },
   { href: "#contact", label: "Contact" },

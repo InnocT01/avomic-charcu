@@ -1,19 +1,29 @@
-import a1 from "@/assets/activites/stand-exposition.jpg.asset.json";
-import a2 from "@/assets/activites/face-aux-clients.jpg.asset.json";
-import a3 from "@/assets/activites/clients-degustation.jpg.asset.json";
-import a4 from "@/assets/activites/saucisses-presentees.jpg.asset.json";
-import a5 from "@/assets/activites/livraison.jpg.asset.json";
-import a6 from "@/assets/activites/saucisses-croustillantes.jpg.asset.json";
-import a7 from "@/assets/activites/notre-store.jpg.asset.json";
-
 const photos = [
-  { src: a1.url, alt: "Stand AVOMIC Charcu lors d'une exposition", label: "Exposition" },
-  { src: a2.url, alt: "L'équipe AVOMIC face aux clients", label: "Rencontres clients" },
-  { src: a3.url, alt: "Des clients goûtent les produits AVOMIC", label: "Dégustation" },
-  { src: a4.url, alt: "Saucisses AVOMIC présentées sur le stand", label: "Nos produits" },
-  { src: a5.url, alt: "Livraison des produits AVOMIC", label: "Livraison" },
-  { src: a6.url, alt: "Saucisses croustillantes AVOMIC", label: "Saveurs" },
-  { src: a7.url, alt: "La boutique AVOMIC et ses vitrines réfrigérées de saucisses", label: "Notre boutique" },
+  {
+    src: "/images/assortiment-maison.jpg",
+    alt: "Assortiment de saucisses et de fromages AVOMIC",
+    label: "Saucisses et fromages",
+  },
+  {
+    src: "/images/saucisses-pesee.jpg",
+    alt: "Saucisses AVOMIC présentées sur une balance",
+    label: "Saucisses",
+  },
+  {
+    src: "/images/produits-emballes.jpg",
+    alt: "Produits AVOMIC emballés",
+    label: "Produits emballés",
+  },
+  {
+    src: "/images/saucisses-sous-vide.jpg",
+    alt: "Saucisses AVOMIC emballées sous vide",
+    label: "Charcuterie",
+  },
+  {
+    src: "/images/meules-fromage.jpg",
+    alt: "Fromages AVOMIC emballés sous vide",
+    label: "Fromagerie",
+  },
 ];
 
 export function ActivitiesSection() {
@@ -21,12 +31,12 @@ export function ActivitiesSection() {
   return (
     <section id="activites" className="scroll-mt-24 overflow-hidden bg-ink py-20 text-ink-foreground sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent">Sur le terrain</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent">Nos produits</p>
         <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-          AVOMIC Charcu en activités
+          AVOMIC en images
         </h2>
         <p className="mt-5 max-w-xl leading-relaxed opacity-80">
-          Expositions, dégustations, rencontres avec nos clients et livraisons : nous allons à votre rencontre.
+          Découvrez les produits charcutiers et fromagers de nos gammes.
         </p>
       </div>
       <div className="group mt-12 flex w-max gap-5 marquee hover:[animation-play-state:paused]">

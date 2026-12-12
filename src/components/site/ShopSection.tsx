@@ -1,10 +1,6 @@
 import { ShoppingBag } from "lucide-react";
-import { addToCart, formatFC, setCartOpen, shopProducts } from "@/lib/cart";
-
-const images: Record<string, string> = {
-  "saucisses-fumees": "/images/saucisses-sous-vide.jpg",
-  "fromage-boule": "/images/meules-fromage.jpg",
-};
+import { addToCart, setCartOpen } from "@/lib/cart";
+import { formatUSD, shopProducts } from "@/lib/catalogue";
 
 export function ShopSection() {
   return (
@@ -17,11 +13,11 @@ export function ShopSection() {
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {shopProducts.map((p) => (
             <article key={p.id} className="photo-depth overflow-hidden rounded-sm bg-card">
-              <img src={images[p.id]} alt={p.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img src={p.image} alt={p.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-6">
                 <div className="min-w-0">
                   <h3 className="font-display text-3xl">{p.name}</h3>
-                  <p className="mt-1 text-xl font-semibold text-primary">{formatFC(p.price)}</p>
+                  <p className="mt-1 text-xl font-semibold text-primary">{formatUSD(p.price)}</p>
                 </div>
                 <button
                   type="button"
