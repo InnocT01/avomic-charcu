@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDown,
@@ -90,7 +91,7 @@ const distributionSegments = [
 function Eyebrow({ children, light }: { children: string; light?: boolean }) {
   return (
     <p
-      className={`text-xs font-semibold uppercase tracking-[0.35em] ${light ? "text-accent" : "text-primary"}`}
+      className={`text-[10px] font-semibold uppercase tracking-[0.16em] sm:text-xs sm:tracking-[0.35em] ${light ? "text-accent" : "text-primary"}`}
     >
       {children}
     </p>
@@ -98,12 +99,40 @@ function Eyebrow({ children, light }: { children: string; light?: boolean }) {
 }
 
 function Index() {
+  const [showMobileOrder, setShowMobileOrder] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    const contactActions = document.getElementById("contact-actions");
+    if (!hero || !contactActions) return;
+
+    let heroVisible = true;
+    let contactActionsVisible = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) heroVisible = entry.isIntersecting;
+          if (entry.target === contactActions) contactActionsVisible = entry.isIntersecting;
+        }
+        setShowMobileOrder(!heroVisible && !contactActionsVisible);
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(hero);
+    observer.observe(contactActions);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div id="top" className="bg-background text-foreground">
       <SiteHeader />
 
       {/* Ouverture plein écran */}
-      <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink text-ink-foreground md:min-h-[100svh]">
+      <section
+        id="hero"
+        className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ink-foreground"
+      >
         <img
           src="/images/hero-assortiment.jpg"
           alt="Assortiment de saucisses artisanales et fromages AVOMIC"
@@ -112,9 +141,9 @@ function Index() {
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,oklch(0.35_0.12_27/0.55),transparent_55%)]" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-ink/20" />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pb-36 lg:pt-40">
+        <div className="relative mx-auto w-full max-w-7xl px-4 pb-24 pt-28 sm:px-6 sm:pb-28 sm:pt-36 lg:pb-36 lg:pt-40">
           <h1
-            className="reveal mt-0 max-w-5xl font-display text-4xl font-medium leading-[0.98] sm:text-5xl md:text-4xl lg:text-7xl xl:text-8xl"
+            className="reveal mt-0 max-w-5xl font-display text-balance text-4xl font-medium leading-[0.98] sm:text-5xl lg:text-7xl xl:text-8xl"
             style={{ animationDelay: "120ms" }}
           >
             Produits charcutiers et fromagers transformés localement.
@@ -133,13 +162,13 @@ function Index() {
           >
             <a
               href="#gammes"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition hover:bg-primary/85 sm:px-8 sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition hover:bg-primary/85 sm:w-auto sm:px-8 sm:tracking-[0.25em]"
             >
               Explorer nos produits
             </a>
             <a
               href="#partenariats"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink-foreground/40 px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition hover:border-accent hover:text-accent sm:px-8 sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-ink-foreground/40 px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] transition hover:border-accent hover:text-accent sm:w-auto sm:px-8 sm:tracking-[0.25em]"
             >
               Développer un partenariat
             </a>
@@ -157,7 +186,7 @@ function Index() {
       {/* Bandeau d'infos pratiques */}
       <section
         id="infos"
-        className="relative z-10 mx-auto mt-6 max-w-6xl scroll-mt-24 px-4 sm:px-6 md:-mt-20"
+        className="relative z-10 mx-auto mt-4 max-w-6xl scroll-mt-20 px-4 sm:mt-6 sm:scroll-mt-24 sm:px-6 md:-mt-20"
       >
         <div className="grid divide-y divide-border bg-card shadow-xl md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
@@ -183,7 +212,7 @@ function Index() {
             <a
               key={i.k}
               href={i.href}
-              className="flex items-center gap-4 p-5 transition-colors hover:bg-secondary sm:p-7"
+              className="flex min-h-20 items-center gap-4 p-4 transition-colors hover:bg-secondary sm:p-7"
             >
               <i.icon className="size-6 shrink-0 text-primary sm:size-7" />
               <div className="min-w-0">
@@ -198,8 +227,8 @@ function Index() {
       </section>
 
       {/* La maison */}
-      <section id="maison" className="scroll-mt-24 py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
+      <section id="maison" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:gap-16">
           <div>
             <Eyebrow>Présentation de l'entreprise</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
@@ -237,8 +266,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="vision" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <section id="vision" className="scroll-mt-20 bg-secondary py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Eyebrow>Notre vision</Eyebrow>
           <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
             Développer une offre locale qui répond aux besoins des clients.
@@ -269,8 +298,11 @@ function Index() {
 
       <ShopSection />
 
-      <section id="savoir-faire" className="scroll-mt-24 bg-ink py-20 text-ink-foreground sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <section
+        id="savoir-faire"
+        className="scroll-mt-20 bg-ink py-14 text-ink-foreground sm:scroll-mt-24 sm:py-20 lg:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="max-w-3xl">
             <Eyebrow light>Savoir-faire et processus de transformation</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
@@ -281,7 +313,7 @@ function Index() {
               transformation aux produits charcutiers et fromagers et à leur commercialisation.
             </p>
           </div>
-          <div className="mt-10 grid gap-px bg-ink-foreground/10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-px bg-ink-foreground/10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
             {transformationSteps.map((step, index) => (
               <article key={step.title} className="bg-ink p-6 sm:p-8">
                 <p className="font-display text-3xl text-accent">0{index + 1}</p>
@@ -290,7 +322,7 @@ function Index() {
               </article>
             ))}
           </div>
-          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
             <figure className="photo-depth relative aspect-[4/3] overflow-hidden">
               <img
                 src="/images/saucisses-pesee.jpg"
@@ -317,8 +349,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="partenariats" className="scroll-mt-24 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <section id="partenariats" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Eyebrow>Distribution et partenariats</Eyebrow>
           <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
             Une offre pour les particuliers et les professionnels.
@@ -328,7 +360,7 @@ function Index() {
             point de vente ? Contactez AVOMIC pour connaître les références disponibles et discuter
             de vos besoins.
           </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {distributionSegments.map((segment) => (
               <article key={segment.title} className="border-t border-border pt-6 sm:pt-8">
                 <h3 className="font-display text-2xl sm:text-3xl">{segment.title}</h3>
@@ -336,14 +368,14 @@ function Index() {
               </article>
             ))}
           </div>
-          <div className="mt-10 flex flex-col items-start gap-5 border-t border-border pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col items-stretch gap-4 border-t border-border pt-6 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pt-7">
             <p className="max-w-2xl font-display text-xl sm:text-2xl">
               Distributeur, restaurateur ou acheteur professionnel ? Parlons de vos besoins et de
               nos produits.
             </p>
             <a
               href="#contact"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-primary px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-8"
+              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-primary px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto sm:px-8"
             >
               Discuter d'un partenariat commercial
             </a>
@@ -351,8 +383,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="marche" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-5 sm:px-6">
+      <section id="marche" className="scroll-mt-20 bg-secondary py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Eyebrow>Marché et opportunités</Eyebrow>
           <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
             Une offre locale de charcuterie et de fromages pour le marché congolais.
@@ -374,8 +406,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="engagement" className="scroll-mt-24 py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+      <section id="engagement" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:gap-10 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <Eyebrow>Engagement et ancrage local</Eyebrow>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">
@@ -398,8 +430,28 @@ function Index() {
       <ActivitiesSection />
       <FacebookCta />
 
-      <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
+      <section id="video" className="scroll-mt-20 bg-secondary py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Eyebrow>AVOMIC en vidéo</Eyebrow>
+          <h2 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
+            Découvrez AVOMIC en images.
+          </h2>
+          <div className="mt-8 aspect-video overflow-hidden rounded-sm bg-ink shadow-xl sm:mt-10">
+            <iframe
+              className="size-full border-0"
+              src="https://www.youtube-nocookie.com/embed/yOCGngf5BUw"
+              title="Vidéo AVOMIC CHARCU STARTRDC"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
           <Eyebrow>Contact et conversion commerciale</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-5xl font-display text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
             Besoin de charcuterie ou de fromages pour vos repas ou votre activité ?
@@ -412,18 +464,21 @@ function Index() {
             Particuliers, commerces, restaurants et distributeurs : contactez-nous pour connaître
             les références disponibles et demander une offre commerciale.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div
+            id="contact-actions"
+            className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4"
+          >
             <a
               href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite passer une commande.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-primary px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto sm:px-8 sm:text-xs sm:tracking-[0.25em]"
             >
               <MessageCircle className="size-4" /> Passer une commande
             </a>
             <a
               href={`mailto:${contact.email}?subject=${encodeURIComponent("Demande d'offre commerciale")}`}
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-foreground px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto sm:px-8 sm:text-xs sm:tracking-[0.25em]"
             >
               <Mail className="size-4" /> Demander une offre commerciale
             </a>
@@ -431,12 +486,12 @@ function Index() {
               href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite devenir partenaire d'AVOMIC Charcu Start RDC.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:tracking-[0.25em]"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-foreground px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto sm:px-8 sm:text-xs sm:tracking-[0.25em]"
             >
               <MessageCircle className="size-4" /> Devenir partenaire
             </a>
           </div>
-          <div className="mt-16 grid gap-px bg-border text-left sm:grid-cols-3">
+          <div className="mt-10 grid gap-px bg-border text-left sm:mt-16 md:grid-cols-2 xl:grid-cols-3">
             <div className="bg-background p-6 sm:p-8">
               <Phone className="size-6 text-primary" />
               <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
@@ -483,8 +538,8 @@ function Index() {
       </section>
 
       <CartDrawer />
-      <footer className="bg-ink py-14 text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] md:items-end">
+      <footer className="bg-ink py-10 text-ink-foreground sm:py-14">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:gap-8 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] md:items-end">
           <div>
             <p className="font-display text-3xl">AVOMIC</p>
             <p className="text-[10px] uppercase tracking-[0.35em] text-accent">Charcu Start RDC</p>
@@ -501,16 +556,18 @@ function Index() {
           </div>
         </div>
       </footer>
-      <a
-        href={`https://wa.me/${contact.whatsapp}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Contacter AVOMIC sur WhatsApp"
-        className="fixed bottom-4 right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
-      >
-        <MessageCircle aria-hidden="true" className="size-6" />
-        <span className="sr-only">WhatsApp</span>
-      </a>
+      {showMobileOrder && (
+        <a
+          href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite passer une commande.")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Passer une commande via WhatsApp"
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-40 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground shadow-xl transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+        >
+          <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+          <span>Commander</span>
+        </a>
+      )}
     </div>
   );
 }
