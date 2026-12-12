@@ -9,6 +9,10 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProductRange } from "@/components/site/ProductRange";
+import { ShopSection } from "@/components/site/ShopSection";
+import { ActivitiesSection } from "@/components/site/ActivitiesSection";
+import { FacebookCta } from "@/components/site/FacebookCta";
+import { CartDrawer } from "@/components/site/CartDrawer";
 import { contact } from "@/lib/catalogue";
 
 export const Route = createFileRoute("/")({
@@ -292,7 +296,12 @@ function Index() {
 
       <ProductRange />
 
-      <section id="savoir-faire" className="scroll-mt-20 bg-ink py-14 text-ink-foreground sm:scroll-mt-24 sm:py-20 lg:py-28">
+      <ShopSection />
+
+      <section
+        id="savoir-faire"
+        className="scroll-mt-20 bg-ink py-14 text-ink-foreground sm:scroll-mt-24 sm:py-20 lg:py-28"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="max-w-3xl">
             <Eyebrow light>Savoir-faire et processus de transformation</Eyebrow>
@@ -418,6 +427,9 @@ function Index() {
         </div>
       </section>
 
+      <ActivitiesSection />
+      <FacebookCta />
+
       <section id="video" className="scroll-mt-20 bg-secondary py-14 sm:scroll-mt-24 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Eyebrow>AVOMIC en vidéo</Eyebrow>
@@ -525,6 +537,7 @@ function Index() {
         </div>
       </section>
 
+      <CartDrawer />
       <footer className="bg-ink py-10 text-ink-foreground sm:py-14">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:gap-8 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] md:items-end">
           <div>
