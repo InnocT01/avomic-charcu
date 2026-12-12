@@ -1,15 +1,11 @@
 import { useSyncExternalStore } from "react";
+import { formatUSD, shopProducts, type ShopProduct } from "@/lib/catalogue";
 
-export type PricedProduct = { id: string; name: string; price: number };
-
-export const shopProducts: PricedProduct[] = [
-  { id: "saucisses-fumees", name: "Saucisses fumées", price: 25000 },
-  { id: "fromage-boule", name: "Fromage boule", price: 31000 },
-];
+export { shopProducts } from "@/lib/catalogue";
 
 export type Cart = Record<string, number>;
 
-export function cartTotal(cart: Cart, products: PricedProduct[] = shopProducts): number {
+export function cartTotal(cart: Cart, products: ShopProduct[] = shopProducts): number {
   return products.reduce((sum, p) => sum + p.price * (cart[p.id] ?? 0), 0);
 }
 
@@ -17,15 +13,11 @@ export function cartCount(cart: Cart): number {
   return Object.values(cart).reduce((a, b) => a + b, 0);
 }
 
-export function formatFC(n: number): string {
-  return `${n.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ")} FC`;
-}
-
 export function orderMessage(cart: Cart): string {
   const lines = shopProducts
     .filter((p) => (cart[p.id] ?? 0) > 0)
-    .map((p) => `- ${p.name} x${cart[p.id]} : ${formatFC(p.price * (cart[p.id] ?? 0))}`);
-  return `Bonjour AVOMIC, je souhaite commander :\n${lines.join("\n")}\nTotal : ${formatFC(cartTotal(cart))}`;
+    .map((p) => `- ${p.name} x${cart[p.id]} : ${formatUSD(p.price * (cart[p.id] ?? 0))}`);
+  return `Bonjour AVOMIC, je souhaite commander :\n${lines.join("\n")}\nTotal : ${formatUSD(cartTotal(cart))}`;
 }
 
 let state: Cart = {};
